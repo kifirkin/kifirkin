@@ -18,7 +18,7 @@ I build **coding agents and the systems around them**: memory that survives comp
 management, tool systems, parallel workers, and completion checks that stop unfinished work from
 being called done.
 
-Most of that work lives in two open-source projects:
+The work lives in two open-source projects:
 
 - **[Braid](https://github.com/kifirkin/pi-braid)** · a metacognitive extension suite for the
   [pi](https://github.com/earendil-works/pi) coding agent.
