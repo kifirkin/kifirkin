@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/banner.svg" alt="Kifir Kifirkin, agent harness engineer" width="100%">
   <br><br>
-  <img src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=600&size=20&duration=2600&pause=900&color=E0541C&center=true&vCenter=true&width=900&lines=I+build+coding+agents+and+the+harness+around+them.;Braid+for+pi+%C2%B7+a0lite-braid+on+a0lite.;Memory+%C2%B7+context+%C2%B7+workers+%C2%B7+checks." alt="Typing intro">
+  <img src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=600&size=20&duration=2600&pause=900&color=E0541C&center=true&vCenter=true&width=900&lines=I+build+coding+agents+and+the+harness+around+them.;Braid+for+pi+%C2%B7+a0lite-braid+on+a0lite.;Memory+that+survives+%C2%B7+claims+that+get+checked." alt="Typing intro">
   <br>
   <a href="https://kifirkin.github.io"><img src="https://img.shields.io/badge/website-kifirkin.github.io-C2410C?style=for-the-badge&logo=githubpages&logoColor=white" alt="Website"></a>
   <a href="https://github.com/kifirkin/pi-braid"><img src="https://img.shields.io/badge/Braid-pi--braid-191713?style=for-the-badge&logo=github&logoColor=white" alt="Braid"></a>
@@ -10,102 +10,69 @@
 
 ---
 
-## 👾 WHO AM I
+## The short version
 
-### `// AGENT HARNESS ENGINEER`
+I work on the layer between a model and a long-running task. A prompt gets the model started; the harness decides what survives the next hundred turns.
 
-I build **coding agents and the systems around them**: memory that survives compaction, context
-management, tool systems, parallel workers, and completion checks that stop unfinished work from
-being called done.
+For me that means memory that outlives compaction, context that gets accounted for, tools with contracts, parallel workers that cannot quietly edit the same file, and checks that keep the word "done" honest.
 
-The work lives in two open-source projects:
+The work ships as two open-source projects: **[Braid](https://github.com/kifirkin/pi-braid)** for the [pi](https://github.com/earendil-works/pi) coding agent, and **[a0lite-braid](https://github.com/kifirkin/a0lite-braid)** on the [a0lite](https://github.com/agent0ai/a0lite) extension system.
 
-- **[Braid](https://github.com/kifirkin/pi-braid)** · a metacognitive extension suite for the
-  [pi](https://github.com/earendil-works/pi) coding agent.
-- **[a0lite-braid](https://github.com/kifirkin/a0lite-braid)** · the same agent rebuilt on
-  [a0lite](https://github.com/agent0ai/a0lite), a minimal terminal agent with zero dependencies.
+<p align="center">
+  <img src="assets/turn-loop.svg" alt="A harness is a loop: memory, tools, workers, checks, and evidence left behind each turn" width="100%">
+</p>
 
-<div align="center">
-
-### `CONTEXT → MEMORY → TOOLS → WORKERS → CHECKS`
-
-</div>
-
-Long sessions fail in predictable ways: context runs out, earlier decisions disappear, parallel
-edits collide, and an unfinished task gets reported as done. I like building the layer that
-addresses those failures directly: state on disk, retrieval by meaning, contracts for workers, and
-checks that run before anything is called complete.
+<p align="center"><em>Each turn reads what survived. Each claim leaves evidence.</em></p>
 
 ---
 
-## ⚔️ LOADOUT
-
-### `// WHAT I BUILD WITH`
-
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=ts,python,nodejs,bash,git,github,linux,neovim,go,rust&theme=dark&perline=10" alt="TypeScript, Python, Node.js, Bash, Git, GitHub, Linux, Neovim, Go, Rust">
-
-</div>
+## How the pieces sit together
 
 <table>
 <tr>
-<td width="33%" valign="top" align="center">
+<td width="33%" valign="top">
 
-### ⚙️ AGENT SYSTEMS
+### State with a spine
 
-Memory stores · retrieval<br>
-Context policy · compaction<br>
-Tool design · offloading<br>
-System prompt assembly
+Three stores for different kinds of memory: episodes, semantic notes and heuristics. Working state lives in a scratchpad and a resume file so a fresh session continues where the last one ended.
 
 </td>
-<td width="33%" valign="top" align="center">
+<td width="33%" valign="top">
 
-### 🧵 PARALLEL WORK
+### Parallel work with edges
 
-Workers in own worktrees<br>
-File locks · conflict checks<br>
-Merge verification<br>
-Result contracts
+Workers get their own branch and git worktree, a declared file set, a lock table and a close gate. A result is checked before it is allowed to land.
 
 </td>
-<td width="33%" valign="top" align="center">
+<td width="33%" valign="top">
 
-### 🛠 SYSTEMS
+### Context as a budget
 
-TypeScript · Node.js<br>
-Python · standard library<br>
-Bash · Linux · Git<br>
-CLI · file-backed state
+Usage bands drive pruning, archiving and compaction. Oversized tool output goes to disk as a stub, and tools are exposed to the model in layers instead of one flat pile.
 
 </td>
 </tr>
 </table>
 
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=ts,python,nodejs,bash,git,github,linux,neovim,go,rust&theme=dark&perline=10" alt="TypeScript, Python, Node.js, Bash, Git, GitHub, Linux, Neovim, Go, Rust">
+</p>
+
 ---
 
-## 🚀 SELECTED PROJECTS
+## 01 · Braid
 
-### 🥨 [Braid](https://github.com/kifirkin/pi-braid) · metacognitive extension suite for pi
+**A metacognitive extension suite for pi.** Braid adds the machinery a long coding session needs around pi's core loop: memory, plan tracking, structured reasoning and completion checks.
 
 <a href="https://github.com/kifirkin/pi-braid"><img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript"></a>
 <a href="https://github.com/kifirkin/pi-braid"><img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js"></a>
 <a href="https://github.com/kifirkin/pi-braid"><img src="https://img.shields.io/badge/pi-1.9%2B-191713?style=flat-square" alt="pi"></a>
 
-Memory, plan tracking, structured cognitive signals and completion checks on top of the pi core
-loop, so long sessions keep their context and stop claiming unfinished work.
-
-- **Three-store memory**: episodes, semantic entries and heuristics, plus a scratchpad that
-  survives compaction and a resume file that hands the open plan to a fresh session.
-- **Work discipline**: explicit reasoning, root-cause hypotheses, verification and task closure
-  that requires evidence.
-- **Context lifecycle**: usage bands fire pruning, archiving and compaction; oversized tool
-  results are offloaded to disk and stubbed.
-- **Worker orchestration**: a per-project registry with admission, file locks, conflict
-  detection, isolated git worktrees and merge verification.
-- **One harness, several surfaces**: extension packages for core, skills, tools, provider
-  rotation and a Telegram channel.
+- **Memory worth reopening.** Episodes, semantic entries and heuristics sit in three stores, with cross-session recall and a scratchpad that survives compaction.
+- **Reasoning you can inspect.** Thinking, hypotheses, verification and claim checks are explicit steps; a task does not finalize while a check is open.
+- **Context that stays priced.** Usage bands fire pruning, archiving and compaction; big tool results are offloaded to disk; prompt sections and tool profiles are assembled rather than dumped.
+- **Workers that stay in their lane.** A per-project registry with admission, file locks, conflict checks, isolated worktrees and merge verification.
+- **More than one tool.** A skill pack, browser, git and system extensions, provider key rotation and a Telegram channel for talking to a running session.
 
 <p>
 <a href="https://github.com/kifirkin/pi-braid"><img src="https://img.shields.io/badge/repository-pi--braid-191713?style=for-the-badge&logo=github&logoColor=white" alt="Braid repository"></a>
@@ -114,20 +81,18 @@ loop, so long sessions keep their context and stop claiming unfinished work.
 
 ---
 
-### 🌿 [a0lite-braid](https://github.com/kifirkin/a0lite-braid) · the braid agent on a0lite
+## 02 · a0lite-braid
+
+**The same agent, rebuilt small.** a0lite-braid is the Braid agent on a0lite: an a0lite plugin for memory, journal, scratchpad, workers, timers, the seat and skills, plus a terminal-first `braid` command-line client.
 
 <a href="https://github.com/kifirkin/a0lite-braid"><img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"></a>
 <a href="https://github.com/kifirkin/a0lite-braid"><img src="https://img.shields.io/badge/a0lite-plugin-191713?style=flat-square" alt="a0lite plugin"></a>
-<a href="https://github.com/kifirkin/a0lite-braid"><img src="https://img.shields.io/badge/stdlib-only-4E4A42?style=flat-square" alt="stdlib only"></a>
+<a href="https://github.com/kifirkin/a0lite-braid"><img src="https://img.shields.io/badge/stdlib--only-4E4A42?style=flat-square" alt="standard library only"></a>
 
-The braid agent rebuilt on a0lite's extension system: an a0lite plugin for memory, journal,
-scratchpad, workers, timers, the seat and skills, plus a terminal-first `braid` CLI.
-
-- **Memory, journal and scratchpad** as human-readable JSON and JSONL under one advisory lock.
-- **Durable timers and a resident seat**: one a0lite session stays alive under a pty and wakes
-  when a timer comes due.
-- **Workers and worktrees** started from the CLI, with state that survives the session.
-- **Zero third-party dependencies**: Python 3.12+ standard library only.
+- **A small pile of JSON and JSONL.** Memory, journal, scratchpad, workers, worktrees, timers and the seat are plain files under one advisory lock.
+- **Always online.** A resident seat keeps one a0lite session alive under a pty and wakes it with due timers or queued messages.
+- **No dependency tree.** Python 3.12 or newer, standard library only.
+- **One install, every project.** `scripts/install.py` links the plugin into a0lite's global config root; `braid --version` and the rest of the CLI run from any directory.
 
 <p>
 <a href="https://github.com/kifirkin/a0lite-braid"><img src="https://img.shields.io/badge/repository-a0lite--braid-191713?style=for-the-badge&logo=github&logoColor=white" alt="a0lite-braid repository"></a>
@@ -136,80 +101,27 @@ scratchpad, workers, timers, the seat and skills, plus a terminal-first `braid` 
 
 ---
 
-### 🌐 [kifirkin.github.io](https://github.com/kifirkin/kifirkin.github.io) · homepage and presentations
+## Three rules I keep relearning
 
-<a href="https://kifirkin.github.io"><img src="https://img.shields.io/badge/HTML-static%20site-C2410C?style=flat-square&logo=html5&logoColor=white" alt="Static HTML site"></a>
-<a href="https://kifirkin.github.io"><img src="https://img.shields.io/badge/GitHub%20Pages-live-191713?style=flat-square&logo=githubpages&logoColor=white" alt="GitHub Pages"></a>
-
-A small, typographic personal site with long-form presentations for both projects above. No
-framework, no build step, one page per idea.
-
-<p>
-<a href="https://kifirkin.github.io"><img src="https://img.shields.io/badge/site-kifirkin.github.io-C2410C?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Personal site"></a>
-<a href="https://github.com/kifirkin/kifirkin.github.io"><img src="https://img.shields.io/badge/repository-kifirkin.github.io-191713?style=for-the-badge&logo=github&logoColor=white" alt="Site repository"></a>
-</p>
+1. **Put it on disk.** A fact that only lives in the context window has a half-life of one compaction.
+2. **Separate belief from evidence.** A worker's report is a claim. A file, an exit code or a diff is evidence.
+3. **Give parallel work an edge.** One branch, one worktree, a stated file set, a merge check. Everything else is a race.
 
 ---
 
-## 📊 GITHUB
+## Receipts
 
 <div align="center">
   <img src="https://github-readme-stats.vercel.app/api?username=kifirkin&show_icons=true&hide_border=true&bg_color=15120F&title_color=E0541C&icon_color=E0541C&text_color=CFC7BA&rank_icon=github&include_all_commits=true" height="165" alt="Kifir's GitHub stats">
   <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=kifirkin&layout=compact&hide_border=true&bg_color=15120F&title_color=E0541C&text_color=CFC7BA&langs_count=6" height="165" alt="Top languages">
-</div>
-
-<div align="center">
+  <br>
   <img src="https://streak-stats.demolab.com?user=kifirkin&hide_border=true&background=15120F&border=2A2420&stroke=2A2420&ring=C2410C&fire=E0541C&currStreakNum=F4EFE7&currStreakLabel=CFC7BA&sideLabels=CFC7BA&sideNums=F4EFE7&dates=8C8173" alt="GitHub streak">
 </div>
 
 ---
 
-## 🎴 HOW I BUILD
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### `01 // MEMORY IS INFRASTRUCTURE`
-
-A long session outlives its context window. What matters has to live on disk, be retrieved when it
-matters, and hand the open plan to whoever comes next.
-
-</td>
-<td width="50%" valign="top">
-
-### `02 // THE LOOP BEATS THE PROMPT`
-
-An agent is the loop around the model: context policy, tools, verification, and feedback from
-failure. That loop is where the real work is.
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### `03 // PARALLEL WORK NEEDS CONTRACTS`
-
-Give a worker its own branch, worktree, file locks and result contract. Then merging is a
-decision backed by evidence, not a gamble.
-
-</td>
-<td width="50%" valign="top">
-
-### `04 // DONE MEANS VERIFIED`
-
-A task does not close because it was claimed. It closes when the evidence is in hand and every
-open check has an answer.
-
-</td>
-</tr>
-</table>
-
----
-
 <div align="center">
-<br>
-<code>BUILD THE LOOP &nbsp;·&nbsp; KEEP THE CONTEXT &nbsp;·&nbsp; VERIFY THE RESULT</code>
-<br><br>
-<sub><a href="https://kifirkin.github.io">kifirkin.github.io</a> · <a href="https://github.com/kifirkin/pi-braid">pi-braid</a> · <a href="https://github.com/kifirkin/a0lite-braid">a0lite-braid</a></sub>
+  <br>
+  <sub><b>Build the harness. Keep the evidence.</b></sub><br><br>
+  <sub><a href="https://kifirkin.github.io">kifirkin.github.io</a> · <a href="https://github.com/kifirkin/pi-braid">Braid</a> · <a href="https://github.com/kifirkin/a0lite-braid">a0lite-braid</a></sub>
 </div>

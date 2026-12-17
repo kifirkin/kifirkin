@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" role="img" aria-labelledby="title desc">
+  <title id="title">A harness is a loop</title>
+  <desc id="desc">Four stations in a row: memory, tools, workers, checks. An arrow returns from checks around to memory; each turn leaves evidence behind.</desc>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#29231E" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.18" r="0.7">
+      <stop offset="0" stop-color="#C2410C" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#C2410C" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="#C2410C" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="320" fill="#15120F"/>
+  <rect width="960" height="320" fill="url(#grid)" opacity="0.6"/>
+  <rect width="960" height="320" fill="url(#glow)"/>
+  <rect x="0" y="0" width="960" height="3" fill="#C2410C"/>
+
+  <text x="56" y="66" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="500" letter-spacing="-0.8" fill="#F4EFE7">A harness is a loop<tspan fill="#C2410C">.</tspan></text>
+  <text x="58" y="94" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="2.6" fill="#A79C8D">STATE · CONTEXT · EXECUTION · EVIDENCE</text>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <g>
+      <rect x="76" y="144" width="162" height="76" rx="2" fill="#211C18" stroke="#3A322B"/>
+      <rect x="76" y="144" width="162" height="3" fill="#C2410C"/>
+      <text x="157" y="190" text-anchor="middle" font-size="22" font-weight="600" letter-spacing="2.4" fill="#F4EFE7">MEMORY</text>
+    </g>
+    <g>
+      <rect x="288" y="144" width="162" height="76" rx="2" fill="#211C18" stroke="#3A322B"/>
+      <rect x="288" y="144" width="162" height="3" fill="#C2410C"/>
+      <text x="369" y="190" text-anchor="middle" font-size="22" font-weight="600" letter-spacing="2.4" fill="#F4EFE7">TOOLS</text>
+    </g>
+    <g>
+      <rect x="500" y="144" width="162" height="76" rx="2" fill="#211C18" stroke="#3A322B"/>
+      <rect x="500" y="144" width="162" height="3" fill="#C2410C"/>
+      <text x="581" y="190" text-anchor="middle" font-size="22" font-weight="600" letter-spacing="2.4" fill="#F4EFE7">WORKERS</text>
+    </g>
+    <g>
+      <rect x="712" y="144" width="162" height="76" rx="2" fill="#211C18" stroke="#3A322B"/>
+      <rect x="712" y="144" width="162" height="3" fill="#C2410C"/>
+      <text x="793" y="190" text-anchor="middle" font-size="22" font-weight="600" letter-spacing="2.4" fill="#F4EFE7">CHECKS</text>
+    </g>
+  </g>
+
+  <g stroke="#C2410C" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <line x1="238" y1="182" x2="284" y2="182"/>
+    <line x1="450" y1="182" x2="496" y2="182"/>
+    <line x1="662" y1="182" x2="708" y2="182"/>
+  </g>
+
+  <path d="M793 220 L793 266 L157 266 L157 226" fill="none" stroke="#3A322B" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <circle cx="475" cy="266" r="3" fill="#C2410C"/>
+
+  <text x="480" y="302" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="18" fill="#A79C8D">each turn leaves evidence behind</text>
+</svg>
